@@ -1,0 +1,57 @@
+# ESPHome Configuration for Seeed XIAO ESP32C3 with Bluetooth Proxy
+esphome:
+  name: xiao-esp32c3-bluetooth-proxy
+  friendly_name: XIAO ESP32C3 Bluetooth Proxy
+
+# ESP32C3 specific configuration
+esp32:
+  board: seeed_xiao_esp32c3
+  variant: esp32c3
+  framework:
+    type: arduino
+
+# Enable logging
+logger:
+  level: DEBUG
+
+# Enable Home Assistant API
+api:
+  encryption:
+    key: !secret api_key  # You'll need to generate this key
+
+# Enable OTA updates
+ota:
+  - platform: esphome
+    password: !secret ota_password
+
+# WiFi configuration
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  
+  # Static IP configuration (optional)
+  # manual_ip:
+  #   static_ip: 192.168.100.20
+  #   gateway: 192.168.100.1
+  #   subnet: 255.255.255.0
+  #   dns1: 1.1.1.1
+  #   dns2: 8.8.8.8
+  
+  # Enable fallback hotspot in case wifi connection fails
+  ap:
+    ssid: "XIAO-ESP32C3-Fallback"
+    password: !secret ap_password
+
+# Web server (optional, for debugging)
+web_server:
+  port: 80
+
+# Bluetooth Proxy configuration
+esp32_ble_tracker:
+  scan_parameters:
+    interval: 1100ms
+    window: 1100ms
+    active: true
+
+bluetooth_proxy:
+  active: true
